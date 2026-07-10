@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sample Buggy App</title>
+  <style>
+    /* intentional bug: fixed-width element wider than any mobile viewport -> horizontal overflow */
+    .wide-banner { width: 900px; background: #eee; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Sample Task App</h1>
+  <div class="wide-banner">This banner is deliberately too wide for mobile.</div>
+
+  <nav>
+    <a href="/about.html">About</a>
+    <a href="/this-page-does-not-exist">Broken Link</a>
+  </nav>
+
+  <h2>Sign up</h2>
+  <form id="signup-form">
+    <input type="email" name="email" placeholder="email" />
+    <input type="password" name="password" placeholder="password" />
+    <button type="submit">Sign up</button>
+  </form>
+
+  <h2>Add a task</h2>
+  <form id="task-form">
+    <input type="text" name="title" placeholder="task title" />
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    // intentional bug: throws a console error on load
+    console.error("Sample intentional error: taskStore is not initialized");
+
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.body.insertAdjacentHTML('beforeend', '<p>Signed up (fake).</p>');
+    });
+    document.getElementById('task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.body.insertAdjacentHTML('beforeend', '<p>Task added (fake).</p>');
+    });
+  </script>
+</body>
+</html>
